@@ -85,8 +85,11 @@ body[data-theme="dark"] #mode .moon { display: inline; }
   justify-content: center;
   gap: 1.1em;
 }
-.author-links a { color: var(--strong); opacity: .6; display: inline-flex; transition: opacity .2s; }
-.author-links a:hover { opacity: 1; }
+.author-links a,
+.author-links button { color: var(--strong); opacity: .6; display: inline-flex; transition: opacity .2s; }
+.author-links a:hover,
+.author-links button:hover { opacity: 1; }
+.author-links button { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }
 .author-links svg { width: 20px; height: 20px; }
 
 .list-title { font-size: 1em; font-weight: 700; margin: 0 0 6px; }
