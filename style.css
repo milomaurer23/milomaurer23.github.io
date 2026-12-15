@@ -1,23 +1,25 @@
-/* Klise-inspired theme for milomaurer23.github.io */
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap");
+/* Brand kit for milomaurer23.github.io — white / black / #D6202B, Jost + Montserrat 900 */
+@import url("https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Montserrat:wght@900&display=swap");
 
 :root {
-  --text: #434648;
-  --strong: #0d122b;
-  --line: #ececec;
-  --muted: #6b7886;
-  --link: #003fff;
+  --accent: #D6202B;
+  --text: #000000;
+  --strong: #000000;
+  --line: #e5e5e5;
+  --muted: #555555;
+  --link: #D6202B;
   --bg: #ffffff;
-  --card: #fafafa;
+  --card: #ffffff;
 }
 body[data-theme="dark"] {
-  --text: #c7bebe;
-  --strong: #eaeaea;
-  --line: #1b1d25;
-  --muted: #767f87;
-  --link: #ff5277;
-  --bg: #131418;
-  --card: #17181d;
+  --accent: #D6202B;
+  --text: #ffffff;
+  --strong: #ffffff;
+  --line: #2b2b2b;
+  --muted: #aaaaaa;
+  --link: #D6202B;
+  --bg: #000000;
+  --card: #000000;
 }
 
 * { box-sizing: border-box; }
@@ -26,12 +28,25 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.85 Roboto, sans-serif;
+  font: 16px/1.85 Jost, sans-serif;
   transition: background-color .2s ease, color .2s ease;
 }
+::selection { background: var(--accent); color: #ffffff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
-h1, h2, h3 { color: var(--strong); line-height: 1.3; }
+h1, h2, h3 {
+  color: var(--strong);
+  font-family: Montserrat, sans-serif;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+/* Terminal bits */
+.list-title::before,
+.page-title::before,
+.category h2::before { content: "$ "; color: var(--accent); }
+.item-label::before { content: "> "; color: var(--accent); font-family: ui-monospace, monospace; }
 
 /* Top bar */
 .navbar {
@@ -41,7 +56,7 @@ h1, h2, h3 { color: var(--strong); line-height: 1.3; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--strong);
 }
 #mode {
   background: none;
@@ -64,7 +79,7 @@ body[data-theme="dark"] #mode .moon { display: inline; }
   letter-spacing: .3px;
 }
 .menu a:hover { opacity: 1; text-decoration: none; }
-.menu a.active { opacity: 1; font-weight: 700; }
+.menu a.active { opacity: 1; font-weight: 700; color: var(--accent); }
 
 /* Content */
 .wrapper { max-width: 720px; margin: 0 auto; padding: 0 30px; }
@@ -101,7 +116,7 @@ body[data-theme="dark"] #mode .moon { display: inline; }
 .item:first-of-type { border-top: 0; }
 .item-label { min-width: 150px; color: var(--strong); font-weight: 700; padding-right: 10px; }
 .item a { color: var(--text); }
-.item a:hover { color: var(--strong); text-decoration: none; }
+.item a:hover { color: var(--accent); text-decoration: none; }
 
 /* Inner pages */
 .page-title { font-size: 1.7em; margin: 3.5rem 0 .4rem; }
@@ -116,28 +131,31 @@ body[data-theme="dark"] #mode .moon { display: inline; }
 .category-desc { margin: 6px 0 14px; color: var(--muted); font-size: .938em; }
 .card {
   background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  border: 1px solid var(--strong);
+  border-radius: 0;
   padding: 18px 20px;
   margin-bottom: 16px;
   scroll-margin-top: 20px;
 }
-.card .thumb { width: 100%; height: auto; border-radius: 6px; display: block; margin-bottom: 12px; }
+.card .thumb { width: 100%; height: auto; border-radius: 0; display: block; margin-bottom: 12px; }
 .card h3 { margin: 0 0 6px; font-size: 1.05em; }
 .card p { margin: 0 0 10px; font-size: .938em; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .tags span {
+  font-family: ui-monospace, monospace;
   font-size: .8em;
+  text-transform: uppercase;
+  letter-spacing: .04em;
   color: var(--muted);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 0;
   padding: 0 7px;
 }
 .card-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: .9em; }
 
 /* Music page */
 .embed { margin: 0 0 2.5rem; }
-.embed iframe { width: 100%; border: 0; border-radius: 12px; display: block; }
+.embed iframe { width: 100%; border: 0; border-radius: 0; display: block; }
 .link-list { margin-bottom: 2.2rem; }
 .artist-cta { font-weight: 700; margin-top: 1rem; }
 
@@ -147,6 +165,7 @@ body[data-theme="dark"] #mode .moon { display: inline; }
   font-size: .875em;
   color: var(--muted);
 }
+.footer::before { content: "~/ "; color: var(--accent); font-family: ui-monospace, monospace; }
 
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 
